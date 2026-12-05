@@ -66,17 +66,21 @@ man = yaml.safe_load(open(sys.argv[1])) or []
 e = next((m for m in man if m["study_id"] == sys.argv[2]), None)
 if e is None:
     print(f"    {sys.argv[2]} is not in the manifest"); sys.exit(1)
-missing = []
+# Only a missing repository blocks: there is nothing to clone. A missing claim
+# does not, because clone, recipe extraction and the run itself never read it.
+# run_all.py needs it only to compare at the end, and the run log is kept, so
+# the comparison can be made later without running the experiment again.
 if not (e.get("repo_url") or "").strip():
-    missing.append("repo_url (mark `confirmed`=ORIGINAL in validation/n10_repos.csv)")
-if not (e.get("claimed") or []):
-    missing.append("claimed (add rows to validation/n10_claims.csv)")
-if missing:
-    print("    BLOCKED, incomplete manifest row:")
-    for m in missing: print("      -", m)
-    print("    then: python3 scripts/n10_build_manifest.py")
+    print("    BLOCKED: no repo_url. Mark `confirmed`=ORIGINAL in")
+    print("    validation/n10_repos.csv, then rebuild the manifest.")
     sys.exit(1)
-print("    repo:", e["repo_url"], "| claims:", len(e["claimed"]))
+n_claims = len(e.get("claimed") or [])
+print("    repo:", e["repo_url"], "| claims:", n_claims)
+if n_claims == 0:
+    print("    NOTE: no claimed value recorded, so this run will not be compared.")
+    print("    run_all.py will report it as run_failed/no_metric_in_log; the")
+    print("    campaign summary reads the manifest and reclassifies it as")
+    print("    ran_not_compared. Judge the outcome from the summary, not the status.")
 PY
 
 # --- run one study under the declared envelope --------------------------------
