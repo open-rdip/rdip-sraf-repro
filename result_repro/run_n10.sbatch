@@ -56,6 +56,16 @@ SETUP_TIMEOUT=3600
 mkdir -p "$REPO_ROOT/logs" "$SCRATCH"
 trap 'rm -rf "$SCRATCH"' EXIT
 
+# PHASE 2 ONLY. --no-llm-parse means run_all.py uses the recipe cached in
+# data/recipes/ and never calls a model. That is required here: the cluster
+# reaches no external API, and extract_recipe() swallows the connection error
+# and returns an empty recipe, which surfaces as "recipe had no run command" and
+# looks like a finding about the artefact. With the flag a missing recipe is
+# reported honestly as recipe_missing instead.
+#
+# Run phase 1 first, once, for the whole manifest:
+#   sbatch --export=ALL,MANIFEST=result_repro/manifest_n10.yaml \
+#          result_repro/extract_recipes.sbatch
 echo "==> $STUDY   ceiling ${RUN_TIMEOUT}s (12 GPU-hours)   $(date -Is)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || echo "    (no nvidia-smi)"
 
@@ -91,7 +101,8 @@ cd "$REPO_ROOT"
     --scratch "$SCRATCH" \
     --run-timeout "$RUN_TIMEOUT" \
     --setup-timeout "$SETUP_TIMEOUT" \
-    --disk-cap 40
+    --disk-cap 40 \
+    --no-llm-parse
 rc=$?
 echo "==> $STUDY finished rc=$rc  $(date -Is)"
 echo "    A run that stopped at the ceiling is a RESOURCE EXCLUSION, not a"
