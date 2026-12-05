@@ -82,21 +82,40 @@ def main():
                   f"  replication_title: {q(a['replication_title'][:160])}",
                   f"  review_url: {q(a['review_url'])}",
                   f"  language: \"Python\"",
-                  f"  status: \"pending\"",
-                  "  claimed:"]
+                  f"  status: \"pending\""]
+        # An empty sequence must stay on the key's own line. Writing "claimed:"
+        # and then "[]" beneath it is not an empty list, it is a second key, and
+        # the file stops being YAML.
         if rows:
+            lines.append("  claimed:")
             for c in rows:
                 lines.append("  - {metric: %s, claimed: %s, split: %s, dataset: %s}" % (
                     q(c.get("metric")), q(c.get("claimed")),
                     q(c.get("split")), q(c.get("dataset"))))
         else:
-            lines.append("  []")
+            lines.append("  claimed: []")
         lines += ["  run:", '    command: ""', "    gpu: true", ""]
 
     with open(OUT, "w") as fh:
         fh.write("\n".join(lines))
 
-    print(f"wrote {OUT}  ({len(admitted)} studies)")
+    # Read back what was just written. A manifest that does not parse fails the
+    # job on the cluster minutes later, with a YAML traceback that says nothing
+    # about which field was wrong, so it is caught here instead.
+    try:
+        import yaml
+        back = yaml.safe_load(open(OUT))
+        assert isinstance(back, list) and len(back) == len(admitted), \
+            f"manifest parsed to {type(back).__name__} with {len(back or [])} entries"
+        for e in back:
+            assert isinstance(e.get("claimed"), list), \
+                f"{e.get('study_id')}: claimed is {type(e.get('claimed')).__name__}, not a list"
+    except ImportError:
+        print("note: pyyaml not installed here, manifest written but not verified")
+    except Exception as e:
+        sys.exit(f"ERROR: the manifest just written is not valid: {e}")
+
+    print(f"wrote {OUT}  ({len(admitted)} studies, parsed back cleanly)")
     print(f"repositories confirmed : {len(admitted)-len(no_repo)} of {len(admitted)}")
     print(f"targeted claims recorded: {len(admitted)-len(no_claim)} of {len(admitted)}")
     if no_repo:

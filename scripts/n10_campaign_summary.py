@@ -74,7 +74,7 @@ def main():
         for line in open(man):
             m = re.match(r"- study_id:\s*\"([^\"]+)\"", line)
             if m: sid, seen = m.group(1), False
-            if sid and re.match(r"\s*\[\]\s*$", line): no_claim.add(sid)
+            if sid and re.match(r"\s*claimed:\s*\[\]\s*$", line): no_claim.add(sid)
 
     classes = Counter()
     detail = []
