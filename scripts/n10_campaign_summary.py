@@ -15,6 +15,10 @@ underneath a published number. This script applies the distinction for the
 campaign instead, at reporting time.
 
 Outcome classes
+  recipe_not_obtained the engine produced no runnable command, so no experiment
+                      was attempted. Jointly a property of the artefact and of
+                      the extractor, and not attributable to either from the log
+                      alone. Counted apart from artefact_failure for that reason.
   ran_not_compared    the experiment ran, but no claimed value was recorded for
                       that study, so there was nothing to compare it against.
                       run_all.py cannot tell this apart from a run that produced
@@ -34,11 +38,26 @@ import csv, json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SUMMARY = os.path.join(ROOT, "result_repro", "results", "summary.json")
+RESULTS = os.path.join(ROOT, "result_repro", "results")
+SUMMARY = os.path.join(RESULTS, "summary.json")
+# One JSON per study, written by run_all.py as it goes. These are the source of
+# truth for the campaign, because summary.json is rewritten whole on every
+# invocation of run_all.py: the campaign runs as a Slurm array, one invocation
+# per study, so the last task to finish leaves a summary.json describing only
+# itself. The per-study rows do not collide.
+ROWS    = os.path.join(RESULTS, "rows")
 OUT_MD  = os.path.join(ROOT, "validation", "n10_campaign.md")
 
 RESOURCE_REASONS = {"run_timeout", "setup_timeout", "disk_cap", "oom", "out_of_memory"}
 HARNESS_REASONS  = {"harness", "missing_dependency", "exception"}
+# No run command is NOT an artefact failure on its own. The recipe is written by
+# a 24B open-weight model, because the cluster reaches no external API, and
+# Section 5.2 shows the extractor is a larger source of variation than the
+# artefact. So "no run command" means either the artefact documents none, which
+# is a finding, or this extractor could not find one that exists, which is a
+# limit of our automation. The log cannot tell them apart, so the campaign
+# reports the class and does not assign blame.
+RECIPE_REASONS   = {"recipe", "placeholder"}
 
 def classify(row, no_claim_ids=frozenset()):
     st, why = row.get("status", ""), (row.get("reason") or "").lower()
@@ -50,21 +69,51 @@ def classify(row, no_claim_ids=frozenset()):
         return "resource_exclusion", why
     if any(k in why for k in HARNESS_REASONS):
         return "harness_failure", why
+    if any(k in why for k in RECIPE_REASONS):
+        return "recipe_not_obtained", why
     if st == "run_failed":
         return "artefact_failure", why
     return "not_reproduced", why
 
 def main():
-    if not os.path.exists(SUMMARY):
-        sys.exit(f"no campaign results yet: {SUMMARY}\n"
-                 "run result_repro/run_n10.sbatch first")
-    blob = json.load(open(SUMMARY))
-    # run_all.py writes {"summary": {...}, "rows": [...]}; tolerate a bare list.
-    rows = blob.get("rows", []) if isinstance(blob, dict) else blob
-    rows = [r for r in rows if isinstance(r, dict)
-            and str(r.get("study_id", "")).startswith("n10_")]
+    rows, seen = [], set()
+    import glob
+    for f in sorted(glob.glob(os.path.join(ROWS, "n10_*.json"))):
+        try:
+            r = json.load(open(f))
+        except Exception as e:
+            print(f"  warning: {os.path.basename(f)} unreadable: {e}")
+            continue
+        if isinstance(r, dict) and r.get("study_id"):
+            rows.append(r); seen.add(r["study_id"])
+    # Fall back to summary.json only for studies the rows directory lacks.
+    if os.path.exists(SUMMARY):
+        blob = json.load(open(SUMMARY))
+        extra = blob.get("rows", []) if isinstance(blob, dict) else blob
+        for r in extra or []:
+            if (isinstance(r, dict) and str(r.get("study_id", "")).startswith("n10_")
+                    and r["study_id"] not in seen):
+                rows.append(r); seen.add(r["study_id"])
+    rows = [r for r in rows if str(r.get("study_id", "")).startswith("n10_")]
     if not rows:
-        sys.exit("summary.json holds no n10_* rows; was the n10 manifest used?")
+        sys.exit(f"no campaign results yet in {ROWS}\n"
+                 "run result_repro/run_n10.sbatch first")
+
+    # Studies in the manifest that carry a repository but produced no row at all
+    # never ran. Report them rather than silently shrinking the denominator.
+    import re as _re
+    want = set()
+    man = os.path.join(ROOT, "result_repro", "manifest_n10.yaml")
+    if os.path.exists(man):
+        sid = None
+        for line in open(man):
+            m = _re.match(r"- study_id:\s*\"([^\"]+)\"", line)
+            if m: sid = m.group(1)
+            if sid and _re.match(r'\s*repo_url:\s*"[^"]+"', line): want.add(sid)
+    missing = sorted(want - seen)
+    if missing:
+        print(f"  NOTE: {len(missing)} resolved studies produced no row: "
+              + ", ".join(missing))
 
     # which studies went into the campaign with no claimed value
     no_claim = set()
@@ -91,9 +140,15 @@ def main():
              f"Admitted artefacts attempted: **{attempted}**", "",
              "| outcome | n |", "|---|---:|"]
     for k in ("reproduced", "ran_not_compared", "not_reproduced",
-              "artefact_failure", "resource_exclusion", "harness_failure"):
+              "artefact_failure", "recipe_not_obtained", "resource_exclusion",
+              "harness_failure"):
         lines.append(f"| {k.replace('_',' ')} | {classes[k]} |")
     lines += ["",
+              f"Recipes not obtained: **{classes['recipe_not_obtained']}**. The"
+              " extractor is Mistral-24B, served locally because the cluster reaches"
+              " no external API. Whether each is an artefact that documents no run"
+              " command or an extractor that missed one is not decidable from the"
+              " log, so these are reported apart from artefact failures.", "",
               f"Resource exclusions are **{excluded}**, and they are not counted as",
               f"reproduction failures. Any reproduction rate below therefore has a",
               f"denominator of **{denom}**, not {attempted}.", ""]
