@@ -1,0 +1,82 @@
+{
+  "facts_version": 9,
+  "n_files_read": 400,
+  "datasets": [
+    {
+      "name": "COCO",
+      "canonical": "COCO",
+      "source_kind": "config",
+      "evidence": "cocotext_converter.py:13: description='Generate training and validation set of COCO Text v2 ')"
+    },
+    {
+      "name": "voc",
+      "canonical": "PASCAL VOC",
+      "source_kind": "config",
+      "evidence": "spts_resnet50_8xb8-200e_icdar2015.py:80: lexicon_mapping=('(.*).jpg', r'new_voc_\\1.txt'),"
+    }
+  ],
+  "dataset_mentions_docs_only": [
+    {
+      "name": "ImageNet",
+      "canonical": "ImageNet",
+      "source_kind": "docs",
+      "evidence": "README.md:21: | [PANet](/configs/textdet/panet/panet_resnet18_fpem-ffm_600e_ctw1500.py) |     ImageNet     | CTW1500 Train |"
+    }
+  ],
+  "hyperparameters": [
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "1000",
+      "evidence": "lmdb_converter.py:46"
+    },
+    {
+      "name": "num_iters",
+      "canonical": "iterations",
+      "value": "3",
+      "evidence": "_base_abinet.py:6"
+    },
+    {
+      "name": "dropout",
+      "canonical": "dropout",
+      "value": "0.1",
+      "evidence": "_base_abinet.py:13"
+    },
+    {
+      "name": "Epochs",
+      "canonical": "epochs",
+      "value": "20",
+      "evidence": "metafile.yml:7"
+    },
+    {
+      "name": "num_classes",
+      "canonical": "num_classes",
+      "value": "26",
+      "evidence": "_base_sdmgr_novisual.py:1"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "4e-4",
+      "evidence": "schedule_adamw_cos_6e.py:6"
+    }
+  ],
+  "metrics": [],
+  "seeds": [
+    {
+      "value": "42",
+      "evidence": "default_runtime.py:8"
+    },
+    {
+      "value": "1",
+      "evidence": "test_textdet_inferencer.py:24"
+    }
+  ],
+  "study_id": "study010",
+  "repo_url": "https://github.com/open-mmlab/mmocr",
+  "status": "ok",
+  "repo_commit": "966296f26ac34cf0e96d40ab4a0a94c9a697909a",
+  "duration_s": 3.7,
+  "swept_at": "2026-09-29T15:26:44+00:00",
+  "host": "skynetcpu"
+}

@@ -1,0 +1,77 @@
+{
+  "facts_version": 9,
+  "n_files_read": 29,
+  "datasets": [],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "val_batch",
+      "evidence": "shower_flow_train.py:109"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "0.001",
+      "evidence": "highLevel_classifier.py:226"
+    },
+    {
+      "name": "optimizer",
+      "canonical": "optimizer",
+      "value": "AdamMini",
+      "evidence": "configs_ECAL.yaml:66"
+    },
+    {
+      "name": "max_iters",
+      "canonical": "iterations",
+      "value": "3000000",
+      "evidence": "configs_ECAL.yaml:67"
+    },
+    {
+      "name": "epochs",
+      "canonical": "epochs",
+      "value": "100",
+      "evidence": "configs_ECAL.yaml:69"
+    },
+    {
+      "name": "weight_decay",
+      "canonical": "weight_decay",
+      "value": "0",
+      "evidence": "configs_ECAL.yaml:82"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "roc_auc_score",
+      "canonical": "AUROC",
+      "signal": "metric_api",
+      "evidence": "highLevel_classifier.py:3"
+    }
+  ],
+  "seeds": [
+    {
+      "value": "42",
+      "evidence": "shower_flow.py:12"
+    },
+    {
+      "value": "455",
+      "evidence": "configs_ECAL.yaml:90"
+    },
+    {
+      "value": "36",
+      "evidence": "configs_sf.yaml:4"
+    },
+    {
+      "value": "45",
+      "evidence": "configs_HCAL.yaml:89"
+    }
+  ],
+  "study_id": "study056",
+  "repo_url": "https://github.com/FLC-QU-hep/CaloHadronic",
+  "status": "ok",
+  "repo_commit": "50d2468211ff3abbfb176ddbc7ca9dc81989d21a",
+  "duration_s": 11.3,
+  "swept_at": "2026-09-29T15:29:22+00:00",
+  "host": "skynetcpu"
+}

@@ -1,0 +1,61 @@
+{
+  "facts_version": 9,
+  "n_files_read": 31,
+  "datasets": [
+    {
+      "name": "CelebA",
+      "canonical": "CelebA",
+      "source_kind": "config",
+      "evidence": "test_facenet.py:14: \"CelebA\": {\"name\": 'celeba', \"gender\": \"Male\", 'attribute': \"Smiling\","
+    },
+    {
+      "name": "MNIST",
+      "canonical": "MNIST",
+      "source_kind": "config",
+      "evidence": "test_ctrVAE.py:17: FASHION_MNIST_CLASS_DICT = {"
+    },
+    {
+      "name": "FashionMNIST",
+      "canonical": "Fashion-MNIST",
+      "source_kind": "config",
+      "evidence": "test_ctrVAE.py:48: \"FashionMNIST\": {\"name\": \"fashion_mnist\", \"source_key\": FASHION_MNIST_CLASS_DICT[0],"
+    }
+  ],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "n_epochs",
+      "canonical": "epochs",
+      "value": "500",
+      "evidence": "test_facenet.py:25"
+    },
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "512",
+      "evidence": "test_facenet.py:26"
+    },
+    {
+      "name": "learning_rate",
+      "canonical": "learning_rate",
+      "value": "0.001",
+      "evidence": "test_facenet.py:29"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "mean_squared_error",
+      "canonical": "MSE",
+      "signal": "metric_api",
+      "evidence": "_losses.py:11"
+    }
+  ],
+  "seeds": [],
+  "study_id": "study038",
+  "repo_url": "https://github.com/theislab/trVAE",
+  "status": "ok",
+  "repo_commit": "6fd87fcd1fc47a6b93579dcb7caac0d1e85ed10e",
+  "duration_s": 2.5,
+  "swept_at": "2026-09-29T15:28:13+00:00",
+  "host": "skynetcpu"
+}

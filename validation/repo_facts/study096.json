@@ -1,0 +1,83 @@
+{
+  "facts_version": 9,
+  "n_files_read": 58,
+  "datasets": [
+    {
+      "name": "celeba",
+      "canonical": "CelebA",
+      "source_kind": "config",
+      "evidence": "main_mcj.py:20: parser.add_argument('--config', type=str, default='celeba.yml',  help='Path to the config file')"
+    },
+    {
+      "name": "LSUN",
+      "canonical": "LSUN",
+      "source_kind": "config",
+      "evidence": "church.yml:40: dataset: \"LSUN\""
+    },
+    {
+      "name": "cifar10",
+      "canonical": "CIFAR-10",
+      "source_kind": "config",
+      "evidence": "ncsn_original.yml:35: #         cifar10"
+    }
+  ],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "32",
+      "evidence": "ffhq.yml:2"
+    },
+    {
+      "name": "n_epochs",
+      "canonical": "epochs",
+      "value": "500000",
+      "evidence": "ffhq.yml:3"
+    },
+    {
+      "name": "image_size",
+      "canonical": "image_size",
+      "value": "256",
+      "evidence": "ffhq.yml:41"
+    },
+    {
+      "name": "num_classes",
+      "canonical": "num_classes",
+      "value": "2311",
+      "evidence": "ffhq.yml:52"
+    },
+    {
+      "name": "weight_decay",
+      "canonical": "weight_decay",
+      "value": "0.000",
+      "evidence": "ffhq.yml:63"
+    },
+    {
+      "name": "optimizer",
+      "canonical": "optimizer",
+      "value": "Adam",
+      "evidence": "ffhq.yml:64"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "0.0001",
+      "evidence": "ffhq.yml:65"
+    }
+  ],
+  "metrics": [],
+  "seeds": [
+    {
+      "value": "10000",
+      "evidence": "generate_niid_noise_from_field.py:20"
+    }
+  ],
+  "study_id": "study096",
+  "repo_url": "https://github.com/mengchuangji/ncsnv2_seismic",
+  "status": "ok",
+  "repo_commit": "a866cf5ead3e0ffc2927bfae5e65f2fe62b4f37d",
+  "duration_s": 2.5,
+  "swept_at": "2026-09-29T15:31:43+00:00",
+  "host": "skynetcpu"
+}

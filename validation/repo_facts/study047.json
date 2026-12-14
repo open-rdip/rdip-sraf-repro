@@ -1,0 +1,65 @@
+{
+  "facts_version": 9,
+  "n_files_read": 400,
+  "datasets": [
+    {
+      "name": "librispeech",
+      "canonical": "LibriSpeech",
+      "source_kind": "config",
+      "evidence": "librimix_dataset.py:225: data_license = [librispeech_license]"
+    }
+  ],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "dropout",
+      "canonical": "dropout",
+      "value": "0",
+      "evidence": "complex_nn.py:136"
+    },
+    {
+      "name": "max_epochs",
+      "canonical": "epochs",
+      "value": "10",
+      "evidence": "sinkpit_wrapper_test.py:141"
+    },
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "5",
+      "evidence": "loss_functions_test.py:27"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "0.001",
+      "evidence": "conf.yml:18"
+    },
+    {
+      "name": "optimizer",
+      "canonical": "optimizer",
+      "value": "rmsprop",
+      "evidence": "conf.yml:24"
+    },
+    {
+      "name": "weight_decay",
+      "canonical": "weight_decay",
+      "value": "0.00000",
+      "evidence": "conf.yml:26"
+    }
+  ],
+  "metrics": [],
+  "seeds": [
+    {
+      "value": "17",
+      "evidence": "train.py:16"
+    }
+  ],
+  "study_id": "study047",
+  "repo_url": "https://github.com/saurjya/asteroid",
+  "status": "ok",
+  "repo_commit": "591781278dbf38deac29dfab93920c67c5e1afb5",
+  "duration_s": 3.2,
+  "swept_at": "2026-09-29T15:28:44+00:00",
+  "host": "skynetcpu"
+}

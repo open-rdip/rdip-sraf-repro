@@ -1,0 +1,49 @@
+{
+  "facts_version": 9,
+  "n_files_read": 175,
+  "datasets": [
+    {
+      "name": "imagenet",
+      "canonical": "ImageNet",
+      "source_kind": "config",
+      "evidence": "deep_nuclei_feature_extractor_noaug.yml:31: type: imagenet"
+    }
+  ],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "dropout",
+      "canonical": "dropout",
+      "value": "0.",
+      "evidence": "tg_bracs_tggnn_7_classes_pna.yml:10"
+    },
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "256",
+      "evidence": "masked_grid_deep_tissue_feature_extractor.yml:47"
+    },
+    {
+      "name": "num_classes",
+      "canonical": "num_classes",
+      "value": "3",
+      "evidence": "cell_graph_explainer.py:50"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "Dice",
+      "canonical": "Dice",
+      "signal": "metric_api",
+      "evidence": "__init__.py:2"
+    }
+  ],
+  "seeds": [],
+  "study_id": "study017",
+  "repo_url": "https://github.com/biomedsciai/histocartography",
+  "status": "ok",
+  "repo_commit": "5ec422092adbc2aae2cde3dbcbd4b28dca6685e2",
+  "duration_s": 3.9,
+  "swept_at": "2026-09-29T15:27:15+00:00",
+  "host": "skynetcpu"
+}

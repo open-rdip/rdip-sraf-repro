@@ -1,0 +1,145 @@
+{
+  "facts_version": 9,
+  "n_files_read": 400,
+  "datasets": [
+    {
+      "name": "COCO",
+      "canonical": "COCO",
+      "source_kind": "config",
+      "evidence": "gen_coco_panoptic_test_info.py:9: description='Generate COCO test image information '"
+    },
+    {
+      "name": "voc2007",
+      "canonical": "PASCAL VOC",
+      "source_kind": "config",
+      "evidence": "download_dataset.py:160: voc2007=["
+    },
+    {
+      "name": "ade20k",
+      "canonical": "ADE20K",
+      "source_kind": "config",
+      "evidence": "download_dataset.py:187: ade20k_2016=["
+    },
+    {
+      "name": "vg",
+      "canonical": "Visual Genome",
+      "source_kind": "config",
+      "evidence": "refcoco2odvg.py:129: out_path = osp.join(args.mdetr_anno_dir, filename[:-5] + '_vg.json')"
+    },
+    {
+      "name": "Cityscapes",
+      "canonical": "Cityscapes",
+      "source_kind": "config",
+      "evidence": "cityscapes.py:118: description='Convert Cityscapes annotations to COCO format')"
+    },
+    {
+      "name": "imagenet",
+      "canonical": "ImageNet",
+      "source_kind": "config",
+      "evidence": "rtmdet_s_8xb32_300e_coco.py:24: checkpoint = 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-s_imagenet_6"
+    },
+    {
+      "name": "c4",
+      "canonical": "C4",
+      "source_kind": "config",
+      "evidence": "mask_rcnn_r50_caffe_c4_1x_coco.py:12: from .._base_.models.mask_rcnn_r50_caffe_c4 import *"
+    }
+  ],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "iters",
+      "canonical": "iterations",
+      "value": "1000",
+      "evidence": "optimize_anchors.py"
+    },
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "2",
+      "evidence": "coco_detection.py:23"
+    },
+    {
+      "name": "num_classes",
+      "canonical": "num_classes",
+      "value": "80",
+      "evidence": "grounding_dino_swin-t_cafr.py:98"
+    },
+    {
+      "name": "max_epochs",
+      "canonical": "epochs",
+      "value": "12",
+      "evidence": "grounding_dino_swin-t_cafr.py:197"
+    },
+    {
+      "name": "dropout",
+      "canonical": "dropout",
+      "value": "0.1",
+      "evidence": "maskformer_r50_ms_16xb1_75e_coco.py:79"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "0.0001",
+      "evidence": "maskformer_r50_ms_16xb1_75e_coco.py:217"
+    },
+    {
+      "name": "weight_decay",
+      "canonical": "weight_decay",
+      "value": "0.0001",
+      "evidence": "maskformer_r50_ms_16xb1_75e_coco.py:218"
+    },
+    {
+      "name": "momentum",
+      "canonical": "momentum",
+      "value": "0.0002",
+      "evidence": "rtmdet_s_8xb32_300e_coco.py:81"
+    },
+    {
+      "name": "img_size",
+      "canonical": "image_size",
+      "value": "1024",
+      "evidence": "vitdet_mask-rcnn_vit-b-mae_lsj-100e.py:21"
+    },
+    {
+      "name": "temperature",
+      "canonical": "temperature",
+      "value": "20",
+      "evidence": "co_dino_5scale_r50_lsj_8xb2_1x_coco.py:106"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "COCOeval",
+      "canonical": "mAP",
+      "signal": "metric_api",
+      "evidence": "fuse_results.py:7"
+    },
+    {
+      "name": "PQ",
+      "canonical": "PQ",
+      "signal": "logged",
+      "evidence": "analyze_results.py:306"
+    },
+    {
+      "name": "segm",
+      "canonical": "Mask AP",
+      "signal": "eval_config",
+      "evidence": "cityscapes_instance.py:83"
+    },
+    {
+      "name": "mIoU",
+      "canonical": "mIoU",
+      "signal": "eval_config",
+      "evidence": "refcocog.py:54"
+    }
+  ],
+  "seeds": [],
+  "study_id": "study003",
+  "repo_url": "https://github.com/zhimengxin/rcod",
+  "status": "ok",
+  "repo_commit": "8b9b3b558d7a6b39eebda0d9afbdcc77a26516dd",
+  "duration_s": 6.2,
+  "swept_at": "2026-09-29T15:26:17+00:00",
+  "host": "skynetcpu"
+}

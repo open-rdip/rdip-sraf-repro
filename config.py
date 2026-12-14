@@ -58,6 +58,29 @@ LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "2000"))
 # Backend-specific
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+
+# Frontier / hosted providers for contribution N3. Any provider exposing an
+# OpenAI-compatible chat endpoint is reachable through the generic
+# "openai_compat" backend by setting these two; no provider-specific code.
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "") or None
+COMPAT_BASE_URL = os.getenv("SRAF_COMPAT_BASE_URL", "") or None
+COMPAT_API_KEY = os.getenv("SRAF_COMPAT_API_KEY", "")
+
+# Anthropic speaks the Messages API rather than the OpenAI chat schema, so it
+# is the one frontier provider in the N3 set that needs its own client. The
+# base URL is settable so a gateway or proxy can be used without code changes.
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+ANTHROPIC_BASE_URL = os.getenv("ANTHROPIC_BASE_URL", "") or None
+
+# xAI serves an OpenAI-compatible endpoint, so it rides the generic client and
+# only needs its own key and base URL rather than a new backend.
+XAI_API_KEY = os.getenv("XAI_API_KEY", "")
+XAI_BASE_URL = os.getenv("XAI_BASE_URL", "https://api.x.ai/v1")
+
+# Hard spend cap for paid-API runs, in USD. Enforced by rag_pipeline.usage_meter
+# after every completion. 0 or unset means no cap, which is only appropriate for
+# local backends.
+LLM_BUDGET_USD = float(os.getenv("SRAF_BUDGET_USD", "0") or 0)
 LLAMACPP_SERVER_URL = os.getenv("LLAMACPP_SERVER_URL", "http://localhost:8080")
 VLLM_SERVER_URL = os.getenv("VLLM_SERVER_URL", "http://localhost:8000")
 

@@ -1,0 +1,35 @@
+{
+  "facts_version": 9,
+  "n_files_read": 55,
+  "datasets": [],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "min_batch_size",
+      "evidence": "memory.py:44"
+    },
+    {
+      "name": "lr",
+      "canonical": "learning_rate",
+      "value": "1e-5",
+      "evidence": "test_training.py:95"
+    },
+    {
+      "name": "weight_decay",
+      "canonical": "weight_decay",
+      "value": "0.0",
+      "evidence": "atom_fitting.py:51"
+    }
+  ],
+  "metrics": [],
+  "seeds": [],
+  "study_id": "study085",
+  "repo_url": "https://github.com/mattragoza/liGAN",
+  "status": "ok",
+  "repo_commit": "593ebe6b2dd77394047c98dd440e3e89418e42c1",
+  "duration_s": 2.2,
+  "swept_at": "2026-09-29T15:31:13+00:00",
+  "host": "skynetcpu"
+}

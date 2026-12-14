@@ -1,0 +1,29 @@
+{
+  "facts_version": 9,
+  "n_files_read": 31,
+  "datasets": [],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "num_epochs",
+      "canonical": "epochs",
+      "value": "maxiter",
+      "evidence": "optimizer.py:493"
+    },
+    {
+      "name": "learning_rate",
+      "canonical": "learning_rate",
+      "value": "float",
+      "evidence": "optimizer.py:590"
+    }
+  ],
+  "metrics": [],
+  "seeds": [],
+  "study_id": "study083",
+  "repo_url": "https://github.com/joseangelmartinb/gklr",
+  "status": "ok",
+  "repo_commit": "845560a634478d0b9786c1cf2cd93b369c67a3c1",
+  "duration_s": 1.2,
+  "swept_at": "2026-09-29T15:31:12+00:00",
+  "host": "skynetcpu"
+}

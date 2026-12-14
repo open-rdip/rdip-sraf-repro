@@ -1,0 +1,30 @@
+{
+  "facts_version": 9,
+  "n_files_read": 11,
+  "datasets": [],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "learning_rate",
+      "canonical": "learning_rate",
+      "value": "0.5",
+      "evidence": "setting_inference.yaml:32"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "accuracy_score",
+      "canonical": "Accuracy",
+      "signal": "metric_api",
+      "evidence": "main_cv.py:260"
+    }
+  ],
+  "seeds": [],
+  "study_id": "study076",
+  "repo_url": "https://github.com/mcontisc/PIHAM",
+  "status": "ok",
+  "repo_commit": "25fd6ddd6ec0a11f73f42aa661a0c2deffe97a4f",
+  "duration_s": 4.7,
+  "swept_at": "2026-09-29T15:30:45+00:00",
+  "host": "skynetcpu"
+}

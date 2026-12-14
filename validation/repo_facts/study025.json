@@ -1,0 +1,42 @@
+{
+  "facts_version": 9,
+  "n_files_read": 34,
+  "datasets": [],
+  "dataset_mentions_docs_only": [],
+  "hyperparameters": [
+    {
+      "name": "num_epochs",
+      "canonical": "epochs",
+      "value": "1000",
+      "evidence": "vfa_mi.json:3"
+    },
+    {
+      "name": "batch_size",
+      "canonical": "batch_size",
+      "value": "1",
+      "evidence": "vfa_mi.json:4"
+    },
+    {
+      "name": "LR",
+      "canonical": "learning_rate",
+      "value": "0.0001",
+      "evidence": "vfa_mi.json:5"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "Dice",
+      "canonical": "Dice",
+      "signal": "metric_api",
+      "evidence": "README.md:12"
+    }
+  ],
+  "seeds": [],
+  "study_id": "study025",
+  "repo_url": "https://github.com/yihao6/vfa",
+  "status": "ok",
+  "repo_commit": "07d933d8396d5f9f8d7e3dac74d8c95b3f8e8314",
+  "duration_s": 1.2,
+  "swept_at": "2026-09-29T15:27:42+00:00",
+  "host": "skynetcpu"
+}
